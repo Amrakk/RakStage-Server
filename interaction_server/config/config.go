@@ -19,13 +19,9 @@ type (
 		Log     Log     `mapstructure:"LOG"`
 		PG      PG      `mapstructure:"PG"`
 		Redis   Redis   `mapstructure:"REDIS"`
-		GRPC    GRPC    `mapstructure:"GRPC"`
-		RMQ     RMQ     `mapstructure:"RMQ"`
 		Kafka   Kafka   `mapstructure:"KAFKA"`
-		NATS    NATS    `mapstructure:"NATS"`
 		Metrics Metrics `mapstructure:"METRICS"`
 		Swagger Swagger `mapstructure:"SWAGGER"`
-		JWT     JWT     `mapstructure:"JWT"`
 	}
 
 	// App -.
@@ -48,9 +44,9 @@ type (
 
 	// Log -.
 	Log struct {
-		Level             string       `mapstructure:"LEVEL"`
-		InCommingRequest  InOutRequest `mapstructure:"IN_COMMING_REQUEST"`
-		OutCommingRequest InOutRequest `mapstructure:"OUT_COMMING_REQUEST"`
+		Level            string       `mapstructure:"LEVEL"`
+		InCOMINGRequest  InOutRequest `mapstructure:"IN_COMING_REQUEST"`
+		OutCOMINGRequest InOutRequest `mapstructure:"OUT_COMING_REQUEST"`
 	}
 	// IN/Out Request
 	InOutRequest struct {
@@ -71,18 +67,6 @@ type (
 	// Redis -.
 	Redis struct {
 		URL string `mapstructure:"URL"`
-	}
-
-	// GRPC -.
-	GRPC struct {
-		Port string `mapstructure:"PORT"`
-	}
-
-	// RMQ -.
-	RMQ struct {
-		ServerExchange string `mapstructure:"RPC_SERVER"`
-		ClientExchange string `mapstructure:"RPC_CLIENT"`
-		URL            string `mapstructure:"URL"`
 	}
 
 	// Kafka -.
@@ -118,17 +102,6 @@ type (
 	// Swagger -.
 	Swagger struct {
 		Enabled bool `mapstructure:"ENABLED"`
-	}
-	// JWTConfig -.
-	JWT struct {
-		Secret string `mapstructure:"SECRET"`
-	}
-
-	// NATS -.
-	NATS struct {
-		URL     string        `mapstructure:"URL"`
-		Timeout time.Duration `mapstructure:"TIMEOUT"`
-		Enable  bool          `mapstructure:"ENABLE"`
 	}
 )
 

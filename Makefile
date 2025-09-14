@@ -12,7 +12,7 @@ server-restore-env:
 
 server-bootstrap:
 	cd control_server && bun i
-	cd interaction_server && bun i
+	cd interaction_server && go mod tidy
 	docker-compose -f $(docker_compose_file) up -d --force-recreate --remove-orphans 
 
 server-control-server-env-init:

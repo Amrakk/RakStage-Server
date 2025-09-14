@@ -14,7 +14,6 @@ lerna-debug.log*
 *.so
 *.dylib
 bin/
-build/
 dist/
 
 # Test binary, built with `go test -c`

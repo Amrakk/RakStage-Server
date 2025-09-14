@@ -1,0 +1,69 @@
+services:
+    redis:
+        image: redis:7.0
+        container_name: rakstage_redis
+        restart: always
+        ports:
+            - "6379:6379"
+
+    postgres:
+        image: postgres:15
+        container_name: rakstage_postgres
+        restart: always
+        environment:
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_NAME}
+        ports:
+            - "5432:5432"
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+
+    # prometheus:
+    #     image: prom/prometheus
+    #     container_name: rakstage_prometheus
+    #     restart: always
+    #     ports:
+    #         - "9090:9090"
+    #     volumes:
+    #         - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+    # otel:
+    #     image: otel/opentelemetry-collector-contrib:0.87.0
+    #     container_name: rakstage_otel
+    #     restart: always
+    #     command: ["--config=/etc/otel-collector-config.yaml"]
+    #     ports:
+    #         - "4317:4317"   # OTLP gRPC receiver
+    #         - "4318:4318"   # OTLP HTTP receiver
+    #         - "8888:8888"   # Health check endpoint
+    #     volumes:
+    #         - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
+
+    # kafka:
+    #     image: bitnami/kafka:3
+    #     container_name: rakstage_kafka
+    #     restart: always
+    #     environment:
+    #         KAFKA_BROKER_ID: 1
+    #         KAFKA_LISTENERS: PLAINTEXT://:9092
+    #         KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+    #         KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+    #         ALLOW_PLAINTEXT_LISTENER: "yes"
+    #     ports:
+    #         - "9092:9092"
+    #     depends_on:
+    #         - zookeeper
+
+    # zookeeper:
+    #     image: bitnami/zookeeper:3.7
+    #     container_name: rakstage_zookeeper
+    #     restart: always
+    #     environment:
+    #         ALLOW_ANONYMOUS_LOGIN: "yes"
+    #     ports:
+    #         - "2181:2181"
+
+volumes:
+    pgdata:
+        driver: local
